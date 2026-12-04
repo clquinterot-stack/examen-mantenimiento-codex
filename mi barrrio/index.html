@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="MiBarrio, una plataforma comunitaria para reportar y consultar problemas del espacio público.">
+  <title>MiBarrio — Cuidemos juntos nuestro barrio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#inicio"><span aria-hidden="true">⌂</span> MiBarrio<span class="dot">.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#reportes">Reportes</a><a
+          href="#contacto">Contacto</a>
+      </nav>
+      <a class="button nav-cta" href="#nuevo">+ Nuevo reporte</a>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div class="intro">
+        <p class="eyebrow"><span></span> REPORTES COMUNITARIOS</p>
+        <h1 id="titulo">Un mejor barrio<br> empieza <em>contigo.</em></h1>
+        <p class="lead">¿Viste un hueco, una luminaria dañada o basura en tu calle? Repórtalo y consulta cómo avanza.
+        </p>
+        <div class="actions"><a class="button" href="#nuevo">Crear un reporte <span aria-hidden="true">↗</span></a><a
+            class="button outline" href="#reportes">Ver reportes <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="hero-photo"><img src="assets/img/barrio.webp" width="900" height="640"
+          alt="Casas coloridas en una calle de un barrio colombiano en la ladera">
+        <figcaption>Lo que pasa en tu barrio importa.</figcaption>
+      </figure>
+    </section>
+    <section class="categories" id="categorias">
+      <div class="wrap">
+        <p class="eyebrow">CATEGORÍAS</p>
+        <h2>¿Qué puedes reportar?</h2>
+        <div class="category-grid">
+          <a href="#nuevo" data-category="Huecos"><span class="icon peach"
+              aria-hidden="true"></span><strong>Huecos</strong><small>Baches y daños en las vías.</small></a>
+          <a href="#nuevo" data-category="Basura"><span class="icon sage"
+              aria-hidden="true"></span><strong>Basura</strong><small>Residuos en espacios públicos.</small></a>
+          <a href="#nuevo" data-category="Alumbrado"><span class="icon gold"
+              aria-hidden="true"></span><strong>Alumbrado</strong><small>Luminarias apagadas o dañadas.</small></a>
+          <a href="#nuevo" data-category="Espacios públicos"><span class="icon blue"
+              aria-hidden="true"></span><strong>Espacios públicos</strong><small>Daños en parques y andenes.</small></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="reportes">
+      <p class="eyebrow">SEGUIMIENTO</p>
+      <h2>Reportes del barrio</h2>
+      <p class="muted">Consulta los ejemplos y los reportes que guardes en este navegador.</p>
+      <div class="fields filters">
+        <label>Categoría<select id="category-filter">
+            <option value="">Todas</option>
+            <option>Huecos</option>
+            <option>Basura</option>
+            <option>Alumbrado</option>
+            <option>Espacios públicos</option>
+          </select></label>
+        <label>Estado<select id="status-filter">
+            <option value="">Todos</option>
+            <option>Pendiente</option>
+            <option>En revisión</option>
+            <option>Resuelto</option>
+          </select></label>
+      </div>
+      <p id="report-count" class="muted" role="status"></p>
+      <div id="report-list" class="report-grid"></div>
+      <noscript>Activa JavaScript para consultar los reportes.</noscript>
+    </section>
+    <section class="form-section" id="nuevo">
+      <div class="wrap section split">
+        <div>
+          <p class="eyebrow">NUEVO REPORTE</p>
+          <h2>Cuéntanos qué pasó</h2>
+          <p class="muted">Esta es una demostración. Tu reporte se guarda en este navegador. Usa un lugar público como
+            referencia y evita incluir datos personales o fotos con rostros.</p>
+        </div>
+        <form id="report-form" class="panel">
+          <fieldset>
+            <legend>Detalles del reporte</legend>
+            <div class="fields">
+              <label>Categoría<select name="category" required>
+                  <option value="">Selecciona una categoría</option>
+                  <option>Huecos</option>
+                  <option>Basura</option>
+                  <option>Alumbrado</option>
+                  <option>Espacios públicos</option>
+                </select></label>
+              <label>Ubicación de referencia<input name="location" required maxlength="100"
+                  placeholder="Ej. Frente al parque central"></label>
+            </div>
+            <label>Descripción<textarea name="description" rows="4" required minlength="10" maxlength="400"
+                placeholder="Describe el problema"></textarea></label>
+            <label>Foto opcional <small>JPG, PNG o WebP · Máximo 2 MB</small><input type="file" name="photo"
+                accept="image/jpeg,image/png,image/webp"></label>
+            <img id="photo-preview" class="photo-preview" alt="Vista previa de la foto adjunta" hidden>
+            <button class="button">Guardar reporte</button>
+          </fieldset>
+          <p id="report-message" class="message" role="status"></p>
+          <a id="view-saved" href="#reportes" hidden>Ver el reporte guardado ↑</a>
+        </form>
+      </div>
+    </section>
+    <section class="wrap section split" id="contacto">
+      <div>
+        <p class="eyebrow">CONTACTO</p>
+        <h2>Hablemos de MiBarrio</h2>
+        <p class="muted">Prueba el formulario con datos ficticios. La validación se hace en esta página.</p>
+      </div>
+      <form id="contact-form" class="panel">
+        <div class="fields"><label>Nombre<input name="name" autocomplete="name" required
+              maxlength="80"></label><label>Correo<input name="email" type="email" autocomplete="email" required
+              maxlength="150"></label></div>
+        <label>Mensaje<textarea name="message" rows="3" minlength="10" maxlength="500" required></textarea></label>
+        <button class="button">Validar mensaje</button>
+        <p class="message" id="contact-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row"><a class="brand" href="#inicio"><span aria-hidden="true">⌂</span> MiBarrio<span
+          class="dot">.</span></a>
+      <p>Proyecto académico de reportes comunitarios</p><a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+
+</html>

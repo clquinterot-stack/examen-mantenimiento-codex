@@ -3,7 +3,7 @@
 Landing page académica para presentar una plataforma de reportes sobre problemas en espacios públicos. El objetivo es que el visitante pueda explorar la propuesta y probar el registro y seguimiento de un reporte.
 
 **Integrantes:** completos al entregar.  
-**GitHub Pages:** URL por registrar tras la publicación.  
+**GitHub Pages:** Tu sitio web está activo en https://clquinterot-stack.github.io/examen-mantenimiento-codex/  
 **Informe técnico del SDLC:** pendiente de elaboración.
 
 ## Ejecutar en local
